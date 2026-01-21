@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema de Ideas y Conceptos Dear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Press Start 2P', monospace; }
+    body { background:#000; color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; }
+
+    .container {
+      width:90%; max-width:900px; padding:20px;
+      border:6px solid #ff8800;
+      box-shadow:0 0 20px #ff8800,0 0 40px #ff8800,0 0 60px #ff8800;
+      background:#050505; text-align:center;
+    }
+
+    .header { display:flex; flex-direction:column; align-items:center; gap:20px; margin-bottom:20px; }
+
+    .header img {
+      width:250px; height:250px; cursor:pointer;
+      filter:drop-shadow(0 0 25px #ff8800) drop-shadow(0 0 50px #ff9900) drop-shadow(0 0 75px #ffaa00);
+      animation:pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { filter:drop-shadow(0 0 20px #ff8800) drop-shadow(0 0 40px #ff9900) drop-shadow(0 0 60px #ffaa00); }
+      100% { filter:drop-shadow(0 0 30px #ff8800) drop-shadow(0 0 60px #ff9900) drop-shadow(0 0 90px #ffaa00); }
+    }
+
+    h1 { font-size:50px; text-align:center; letter-spacing:2px; }
+
+    .dialogue {
+      display:none; background:#111; border:4px solid #ff8800;
+      box-shadow:0 0 10px #ff8800,0 0 20px #ff9900;
+      padding:20px; margin-top:20px; text-align:left; white-space:pre-wrap; font-size:16px; line-height:1.6; border-radius:10px;
+    }
+
+    .letter {
+      color:#fff;
+      text-shadow:0 0 5px #ffaa33,0 0 10px #ff8800,0 0 15px #ffaa33;
+      animation:glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { text-shadow:0 0 3px #ffaa33,0 0 6px #ff8800,0 0 9px #ffaa33; }
+      100% { text-shadow:0 0 10px #ffaa33,0 0 20px #ff8800,0 0 30px #ffaa33; }
+    }
+
+    .button {
+      display:block; margin:20px auto;
+      padding:16px 34px; background:#ff8800; color:#000;
+      border:3px solid #ff8800; font-size:18px; cursor:pointer;
+      text-transform:uppercase;
+      box-shadow:0 0 10px #ff8800,0 0 25px #ff8800,0 0 45px #ff8800;
+    }
+
+    .button:hover {
+      background:#ffaa33;
+      box-shadow:0 0 15px #ffaa33,0 0 35px #ffbb55,0 0 60px #ffcc77;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="musicaFondo" loop>
+  <source src="musica_fondo.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sonidoBienvenida">
+  <source src="sonido_bienvenida.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sonidoLogo">
+  <source src="sonido_logo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="header">
+    <img src="logo.png" alt="Logo Dear" onclick="sonarLogo()">
+    <h1>Bienvenidos</h1>
+  </div>
+
+  <button class="button" id="nextButton">Click aquí para seguir generando</button>
+  <div class="dialogue" id="dialogueBox"></div>
+</div>
+
+<script>
+const sections = [
+`“Sistema de Ideas y Conceptos Dear” nace como una plataforma estratégica destinada a la innovación, organización y optimización de torneos de Pokémon Showdown, especialmente aquellos gestionados por Kenny Cell. Su objetivo principal es proporcionar un espacio centralizado donde se puedan documentar, analizar y presentar ideas de manera clara, estructurada y profesional, utilizando la simplicidad, flexibilidad y accesibilidad del HTML como herramienta principal para mostrar conceptos, propuestas y resultados de manera práctica y visual.\n\nEn esta página, cualquier participante, colaborador o miembro de la comunidad podrá entender el funcionamiento de los torneos, conocer sus modalidades, aportar ideas y seguir la evolución de proyectos y mejoras de manera directa y transparente. Nuestra meta es que tanto organizadores como jugadores puedan acceder a información clara, confiable y aplicable, optimizando así la experiencia competitiva y fomentando un flujo constante de innovación.`,
+`Propósitos de la plataforma\n\nOptimización de la gestión de torneos: Simplificar los procesos de registro, emparejamiento y seguimiento de combates. Mantener un control transparente y eficiente de resultados, puntuaciones y clasificaciones. Mejorar la experiencia del usuario tanto para organizadores como para participantes, evitando confusiones y retrasos.\n\nInnovación y desarrollo de modalidades de juego: Documentar y proponer ideas para formatos como Lockes, Random Lockes, Monotype y otros tipos de eventos especiales. Analizar el impacto de cambios o nuevas reglas antes de implementarlos, asegurando que cada modificación sea funcional y equilibrada. Facilitar la reproducción y prueba de ideas mediante ejemplos prácticos en HTML, mostrando claramente cómo cada propuesta puede integrarse en el sistema.\n\nCentralización y estandarización de conceptos: Garantizar que todas las ideas estén documentadas de manera consistente, con estructura clara y fácilmente entendible. Crear un archivo de referencia que sirva tanto para nuevas ideas como para la mejora continua de los torneos. Permitir que cualquier miembro de la comunidad pueda acceder, aprender y aportar, fomentando la colaboración y la transparencia.`,
+`Cómo se presentan las ideas\n\nA través del Sistema de Ideas y Conceptos Dear, cada propuesta o mejora será explicada de manera detallada y progresiva: Descripción clara de la idea o problema: Qué se busca mejorar, cuál es su impacto y qué necesidad específica satisface. Propuesta de solución o mejora: Método concreto para implementarla, con ejemplos y explicaciones visuales cuando sea necesario. Ejecución práctica con HTML: Utilizamos la simplicidad y flexibilidad de HTML para mostrar de manera directa cómo se puede implementar o representar cada concepto. Beneficios y aplicaciones: Cómo la propuesta mejora la experiencia de los torneos, optimiza la gestión y facilita la participación.`,
+`Primeras ideas plasmadas\n\nMejora del sistema de administración de torneos: Creación de un método estandarizado para emparejamientos y seguimiento de resultados. Sistema de clasificación automático y registro de combates que permite a los organizadores ahorrar tiempo y a los jugadores seguir su progreso en tiempo real.\n\nOptimización de eventos y modalidades de juego: Adaptación y documentación de Lockes, Random Lockes, Monotype y otros formatos competitivos. Ejemplos prácticos en HTML que muestran cómo integrar las reglas, modos de juego y resultados dentro de la plataforma, haciendo que la aplicación de nuevas ideas sea inmediata y fácil de entender.\n\nFormas de participación y aporte: La plataforma también permite que cualquier miembro de la comunidad: Sugiera mejoras o nuevas ideas para torneos. Colabore en la implementación de conceptos a través de ejemplos, código o documentación. Participe en la revisión y evaluación de cada propuesta, asegurando que las soluciones sean equilibradas y eficientes.\n\nVisión a futuro: Con el “Sistema de Ideas y Conceptos Dear”, buscamos convertirnos en el estándar de referencia para la organización y gestión de torneos de Pokémon Showdown, proporcionando una plataforma profesional, transparente y altamente funcional. Cada idea documentada, cada propuesta implementada y cada mejora aplicada representa un paso más hacia una comunidad más organizada, competitiva y colaborativa, donde la innovación y la excelencia se combinan con la simplicidad y accesibilidad tecnológica.\n\nEste sistema no solo sirve como herramienta de organización, sino que también inspira la creación de nuevos modos de juego, optimización de torneos y desarrollo continuo de la comunidad, asegurando que cada torneo de Kenny Cell sea más eficiente, divertido y profesional que nunca.`
+];
+
+let currentSection = 0;
+let isTyping = false;
+
+function sonarLogo() { document.getElementById('sonidoLogo').play(); }
+
+document.getElementById('nextButton').addEventListener('click', () => {
+  if(isTyping) return; // evita clics durante la escritura
+  if(currentSection >= sections.length) return;
+  isTyping = true;
+
+  const musica = document.getElementById('musicaFondo');
+  musica.volume = 0.6;
+  musica.play();
+
+  const dialogue = document.getElementById('dialogueBox');
+  dialogue.style.display = 'block';
+
+  const sectionText = sections[currentSection];
+  let i = 0;
+
+  const interval = setInterval(() => {
+    const char = sectionText.charAt(i);
+    if(char === '\n'){
+      dialogue.appendChild(document.createElement('br'));
+    } else {
+      const span = document.createElement('span');
+      span.className = 'letter';
+      span.textContent = char;
+      dialogue.appendChild(span);
+    }
+    i++;
+    if(i >= sectionText.length){
+      clearInterval(interval);
+      isTyping = false;
+      currentSection++;
+      if(currentSection >= sections.length){
+        document.getElementById('nextButton').style.display = 'none';
+      }
+    }
+  }, 25);
+});
+</script>
+
+</body>
+</html>
